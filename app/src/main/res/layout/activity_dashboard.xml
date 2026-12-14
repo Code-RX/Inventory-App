@@ -36,7 +36,7 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
-                <!-- settings icon -->
+                <!-- Back icon -->
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/settingsIcon"
                     android:layout_width="30dp"
@@ -205,7 +205,7 @@
                         android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/lowStockKPI"
+                            android:id="@+id/categoriesKPI"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"

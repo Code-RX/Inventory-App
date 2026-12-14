@@ -1,19 +1,31 @@
 package com.example.scoutsinventoryapp.model;
 
-import androidx.annotation.NonNull;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "items")
 public class Item {
+    @PrimaryKey(autoGenerate = true)
     private int id;
+    @ColumnInfo(name = "item_number")
     private String itemNumber;
+    @ColumnInfo(name = "name")
     private String name;
+    @ColumnInfo(name = "description")
     private String description;
+    @ColumnInfo(name = "category")
     private String category;
+    @ColumnInfo(name = "quantity_on_hand")
     private int quantityOnHand;
+    @ColumnInfo(name = "min_stock_threshold")
     private int minStockThreshold;
+    @ColumnInfo(name = "cost")
     private double cost;
 
     // Constructor
-    public Item(@NonNull String itemNumber, @NonNull String name, String description,
+    public Item(String itemNumber, String name, String description,
                 String category, int quantityOnHand, int minStockThreshold, double cost) {
         this.itemNumber = itemNumber;
         this.name = name;
@@ -87,5 +99,13 @@ public class Item {
 
     public void setCost(double cost) {
         this.cost = cost;
+    }
+
+    public boolean isLowStock() {
+        return quantityOnHand <= minStockThreshold;
+    }
+
+    public boolean isOutOfStock() {
+        return quantityOnHand <= 0;
     }
 }

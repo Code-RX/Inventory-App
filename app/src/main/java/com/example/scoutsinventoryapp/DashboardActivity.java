@@ -10,10 +10,19 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.example.scoutsinventoryapp.repo.AppDatabase;
+import com.example.scoutsinventoryapp.repo.ItemDao;
+import com.example.scoutsinventoryapp.utils.UserSession;
+import com.example.scoutsinventoryapp.viewmodel.ItemListViewModel;
+
 
 public class DashboardActivity extends AppCompatActivity {
-    private int userId;
-    private String userRole;
+
+    private ItemListViewModel viewModel;
+
+    private UserSession userSession;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,33 +30,61 @@ public class DashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
 
+        userSession = new UserSession(this);
+        viewModel = new ViewModelProvider(this).get(ItemListViewModel.class);
 
-        // Get Username and role from intent
-        if (getIntent() != null) {
-            userRole = getIntent().getStringExtra("USER_ROLE");
-            if (userRole == null) userRole = "ASSOCIATE";
-            // Default value
-            userId = getIntent().getIntExtra("USER_ID", -1);
-        }
+        setupUI();
+        setupListeners();
+        loadDashboardKPIs();
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadDashboardKPIs();
+    }
+
+    private void setupUI() {
         // Initialize UI elements
-        TextView roleBadge = findViewById(R.id.roleBadge);
-        roleBadge.setText(String.format("Role: %s", userRole));
-
         TextView welcomeText = findViewById(R.id.welcomeMessage);
-        String username = getIntent().getStringExtra("USERNAME");
-        welcomeText.setText(getString(R.string.welcome_message, username));
+        welcomeText.setText(getString(R.string.welcome_message, userSession.getUsername()));
 
-        // set up the app settings on-click listener
+        TextView roleBadge = findViewById(R.id.roleBadge);
+        roleBadge.setText(String.format("Role: %s", userSession.getRole()));
+
+        // hide or show the FAB based on the role
+        findViewById(R.id.fabAddItem).setVisibility(userSession.getRole().equals("ASSOCIATE") ? View.GONE : View.VISIBLE);
+    }
+
+    private void setupListeners() {
+        // Set up click listeners for navigation buttons
         findViewById(R.id.settingsIcon).setOnClickListener(this::navigateToSettings);
-
-        // Setup demo role selector on-click listener
-        findViewById(R.id.roleBadge).setOnClickListener(this::toggleRole);
-
-        // Setup on-click listeners for FAB and navigation buttons
-        findViewById(R.id.fabAddItem).setOnClickListener(this::navigateToAddItem);
         findViewById(R.id.buttonViewInventory).setOnClickListener(this::navigateToInventory);
+        findViewById(R.id.fabAddItem).setOnClickListener(this::navigateToAddItem);
+    }
+    private void loadDashboardKPIs() {
+        viewModel.getRawItemList().observe(this, items -> {
+            if (items != null) {
+                int totalItems = viewModel.getTotalItems(items);
+                double totalValue = viewModel.getTotalValue(items);
+                int lowStockCount = viewModel.getLowStockCount(items);
+                int categoryCount = viewModel.getCategoryCount(items);
 
+                // Update the UI with the KPIs
+                TextView totalItemsKPI = findViewById(R.id.totalItemsKPI);
+                totalItemsKPI.setText(String.valueOf(totalItems));
+
+                TextView totalValueKPI = findViewById(R.id.totalValueKPI);
+                totalValueKPI.setText(String.format("$%.2f", totalValue));
+
+                TextView lowStockKPI = findViewById(R.id.lowStockKPI);
+                lowStockKPI.setText(String.valueOf(lowStockCount));
+
+                TextView categoriesKPI = findViewById(R.id.categoriesKPI);
+                categoriesKPI.setText(String.valueOf(categoryCount));
+            }
+        });
     }
 
     private void navigateToSettings(View view) {
@@ -55,20 +92,13 @@ public class DashboardActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private void toggleRole(View view) {
-        userRole = userRole.equals("ASSOCIATE") ? "MANAGER" : "ASSOCIATE";
-        ((TextView) view).setText(String.format("Role: %s", userRole));
-        // hide or show the FAB based on the role
-        findViewById(R.id.fabAddItem).setVisibility(!userRole.equals("ASSOCIATE") ? View.VISIBLE : View.GONE);
-    }
-
     private void navigateToAddItem(View view) {
         Intent intent = new Intent(DashboardActivity.this, AddItemActivity.class);
-        intent.putExtra("USER_ROLE", userRole);
         startActivity(intent);
     }
 
     private void navigateToInventory(View view) {
-        // TODO: Implement logic to navigate to inventory
+        Intent intent = new Intent(DashboardActivity.this, InventoryActivity.class);
+        startActivity(intent);
     }
 }

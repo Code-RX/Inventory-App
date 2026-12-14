@@ -18,7 +18,7 @@
     <string name="role_demo">Role: Demo</string>
     <string name="total_items">Total Items</string>
     <string name="total_value">Total Inventory Value</string>
-    <string name="low_stock">Low Stock Items</string>
+    <string name="low_stock">Low</string>
     <string name="categories">Categories</string>
     <string name="fab_add_item">Add New Item</string>
     <string name="welcome_message">Welcome, %1$s!</string>
@@ -36,22 +36,22 @@
     <string name="search_hint">Search item by name or number...</string>
     <string name="no_items">No items found in this category.</string>
     <string name="category_tag">Category</string>
-    <string name="in_stock">In Stock</string>
-    <string name="recycler_number">Number: %1$</string>
-    <string name="recycler_qty">Qty: %1$</string>
+    <string name="in_stock">In</string>
+    <string name="recycler_number">%1$s</string>
+    <string name="recycler_qty">Qty: %1$d</string>
     <string name="recycler_cost">Cost: $%1$.2f</string>
     <string name="item_detail_header">Items Details</string>
-    <string name="detail_category_tag">Category: %S$</string>
-    <string name="detail_description">Item Description: %s$</string>
+    <string name="detail_category_tag">Category</string>
+    <string name="detail_description">Item Description: %1$s</string>
     <string name="details_oh">Quantity On Hand</string>
     <string name="details_min_stock">Min Stock Threshold</string>
-    <string name="detail_item_cost">Unit Cost: $%1$.2f</string>
+    <string name="detail_item_cost">$%1$.2f</string>
     <string name="item_manage_header">Item Management</string>
     <string name="detail_direct_qty">Set Direct Quantity</string>
     <string name="cancel">Cancel</string>
     <string name="delete_item">Delete Item</string>
-    <string name="receive_stock">Receive Stock (+)</string>
-    <string name="remove_stock">Remove Stock (-)</string>
+    <string name="receive_stock">Receive (+)</string>
+    <string name="remove_stock">Remove (-)</string>
     <string name="update">Update</string>
     <string name="min_stock_threshold">5</string>
     <string name="zero">0</string>
@@ -64,4 +64,6 @@
     <string name="app_sms_deny">Deny</string>
     <string name="app_sms_user_preference">Denied</string>
     <string name="settings">Settings</string>
+    <string name="logout">Logout</string>
+    <string name="out_of_stock">Out</string>
 </resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="inventoryOutlinedButtonGreen" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/status_in_stock</item>
+        <item name="backgroundTint">@color/card_bg_light</item>
+        <item name="strokeColor">@color/status_in_stock</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="inventoryOutlinedButtonRed" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/status_out_of_stock</item>
+        <item name="backgroundTint">@color/card_bg_light</item>
+        <item name="strokeColor">@color/status_out_of_stock</item>
+        <item name="strokeWidth">1dp</item>
+        
+    </style>
+    
+    <style name="inventoryFilledButtonGreen" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_primary_dark</item>
+        <item name="android:backgroundTint">@color/status_in_stock</item>
+    </style>
+
+    <style name="inventoryFilledButtonRed" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_primary_dark</item>
+        <item name="android:backgroundTint">@color/status_out_of_stock</item>
+    </style>
+
+</resources>
