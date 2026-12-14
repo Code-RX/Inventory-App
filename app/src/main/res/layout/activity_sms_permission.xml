@@ -21,14 +21,29 @@
             android:orientation="vertical"
             android:padding="36dp">
 
-            <TextView
-                android:id="@+id/dashboardHeader"
-                android:layout_width="wrap_content"
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/title_sms"
-                android:textColor="@color/primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:layout_marginBottom="4dp">
+                <TextView
+                    android:id="@+id/dashboardHeader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_sms"
+                    android:textColor="@color/primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+                <!-- Previous icon -->
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/previousSettingsIcon"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_alignParentEnd="true"
+                    android:contentDescription="@string/settings"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:srcCompat="@drawable/previous_primary"/>
+            </RelativeLayout>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -91,39 +106,38 @@
 
                         <Button
                             android:id="@+id/buttonReceiveStock"
-                            style="?android:attr/buttonBarButtonStyle"
+                            style="@style/inventoryFilledButtonGreen"
                             tools:ignore="TextContrastCheck"
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_marginEnd="6dp"
                             android:layout_weight="1"
-                            android:backgroundTint="@color/status_in_stock"
-                            android:text="@string/app_sms_approve"
-                            android:textColor="@color/text_primary_dark" />
+                            android:text="@string/app_sms_approve"/>
 
                         <Button
                             android:id="@+id/buttonRemoveStock"
-                            style="?android:attr/buttonBarButtonStyle"
+                            style="@style/inventoryFilledButtonRed"
                             android:layout_width="0dp"
                             android:layout_height="48dp"
                             android:layout_marginStart="6dp"
                             android:layout_weight="1"
-                            android:backgroundTint="@color/status_out_of_stock"
-                            android:text="@string/app_sms_deny"
-                            android:textColor="@color/text_primary_dark" />
+                            android:text="@string/app_sms_deny"/>
                     </LinearLayout>
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-            <!-- Cancel Button -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+            <!-- Logout Button -->
             <Button
-                android:id="@+id/buttonSMSCancel"
+                android:id="@+id/buttonSMSLogout"
+                style="@style/inventoryOutlinedButtonRed"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="@string/cancel"
-                android:textColor="@color/black"
-                android:backgroundTint="@color/accent"
-                android:layout_marginTop="24dp" />
+                android:text="@string/logout"
+                android:layout_marginTop="24dp"/>
         </LinearLayout>
 
 

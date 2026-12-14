@@ -13,13 +13,28 @@
         android:orientation="vertical"
         android:padding="36dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/item_detail_header"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="@color/primary"/>
+            android:layout_marginBottom="4dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/item_detail_header"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"/>
+            <!-- settings icon -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/previousItemIcon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentEnd="true"
+                android:contentDescription="@string/settings"
+                android:clickable="true"
+                android:focusable="true"
+                app:srcCompat="@drawable/previous_primary"/>
+        </RelativeLayout>
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -59,14 +74,6 @@
                     android:text="@string/detail_category_tag"
                     android:textSize="14sp"
                     android:layout_marginTop="4dp"/>
-
-                <TextView
-                    android:id="@+id/detailItemDescription"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/detail_description"
-                    android:textSize="14sp"
-                    android:layout_marginTop="8dp"/>
 
                 <View
                     android:layout_width="match_parent"
@@ -126,6 +133,7 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/detailItemCost"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/detail_item_cost"
@@ -206,23 +214,20 @@
                 android:backgroundTint="@color/primary"
                 android:layout_marginStart="12dp"/>
         </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
         <!-- Admin Button -->
         <Button
+            android:id="@+id/buttonDeleteItem"
+            style="@style/inventoryOutlinedButtonRed"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="@string/delete_item"
-            android:backgroundTint="@color/black"
             android:layout_marginTop="24dp"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
-        <!-- Cancel Button -->
-        <Button
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="@string/cancel"
-            android:textColor="@color/black"
-            android:backgroundTint="@color/accent"
-            android:layout_marginTop="24dp" />
     </LinearLayout>
 </ScrollView>

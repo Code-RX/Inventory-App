@@ -9,27 +9,25 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.example.scoutsinventoryapp.model.Item;
+import com.example.scoutsinventoryapp.repo.ItemRepo;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
 public class AddItemActivity extends AppCompatActivity {
+    private ItemRepo itemRepo;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_item);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main_add_item), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
-        // initialize spinner
+        itemRepo = new ItemRepo(this);
+
         populateSpinner();
 
         // Set up on-click listeners for buttons
@@ -40,9 +38,9 @@ public class AddItemActivity extends AppCompatActivity {
     private void populateSpinner() {
         // TODO: Populate spinner with categories (Static for demo)
         List<String> categories = new ArrayList<>();
-        categories.add("Category 1");
-        categories.add("Category 2");
-        categories.add("Category 3");
+        categories.add("Hardware");
+        categories.add("Office Supplies");
+        categories.add("Other");
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -50,22 +48,47 @@ public class AddItemActivity extends AppCompatActivity {
         spinner.setAdapter(adapter);
     }
     private void handleAdd(View view) {
-        // TODO: Validate inputs
-
-        // Get inputs
         String itemName = ((TextView) findViewById(R.id.addItem)).getText().toString();
         String itemNumber = ((TextView) findViewById(R.id.addItemNumber)).getText().toString();
+        String category = ((Spinner) findViewById(R.id.categorySpinner)).getSelectedItem().toString();
         int quantity = Integer.parseInt(((TextView) findViewById(R.id.addQty)).getText().toString());
         int minStock = Integer.parseInt(((TextView) findViewById(R.id.addMinStock)).getText().toString());
         double cost = Double.parseDouble(((TextView) findViewById(R.id.addItemCost)).getText().toString());
 
-        // TODO: Add item to inventory
+        // Add item to inventory
+        if (itemName.isEmpty() || itemNumber.isEmpty() || category.isEmpty()) {
+            Toast.makeText(this, "All required fields must be completed.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (quantity == 0 || minStock ==0 || cost == 0) {
+            Toast.makeText(this, "Quantity, minimum stock, and cost must be greater than 0.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-        // TODO: Show success message (Using toast for demo)
-        Toast.makeText(this, "Item '" + itemName + "' with cost $" + cost + " has been added successfully!", Toast.LENGTH_SHORT).show();
+        try {
+            Item newItem = new Item(itemNumber, itemName, "", category, quantity, minStock, cost);
 
-        // Navigate back to dashboard
-        finish();
+            itemRepo.insertItem(newItem, new ItemRepo.OperationCallback() {
+                @Override
+                public void onSuccess() {
+                    runOnUiThread(() -> {
+                        Toast.makeText(AddItemActivity.this, "Item '" + itemName + "' with cost $" + cost + " has been added successfully!", Toast.LENGTH_SHORT).show();
+                        finish();
+                    });
+                }
+
+                @Override
+                public void onError(String message) {
+                    runOnUiThread(() -> {
+                        Toast.makeText(AddItemActivity.this, message, Toast.LENGTH_SHORT).show();
+                    });
+                }
+            });
+
+
+        } catch (NumberFormatException e) {
+            Toast.makeText(AddItemActivity.this, "Please enter valid numbers for quantity, minimum stock, and cost.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void handleCancel(View view) {

@@ -32,6 +32,7 @@
                 tools:ignore="VisualLintSystemUi" />
 
             <TextView
+                android:id="@+id/itemStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
@@ -57,6 +58,7 @@
             android:layout_marginTop="8dp" />
 
         <TextView
+            android:id="@+id/recyclerNumber"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/recycler_number"
